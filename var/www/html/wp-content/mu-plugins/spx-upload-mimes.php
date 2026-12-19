@@ -159,6 +159,8 @@ add_filter( 'wp_check_filetype_and_ext', static function (
     $detected = false;
     try {
         $detected = finfo_file( $finfo, $file );
+    } catch ( \Throwable $e ) {
+        return $data;
     } finally {
         finfo_close( $finfo );
     }
